@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Author: Karan Gandhi -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -44,16 +45,33 @@
       })
       .catch(() => alert("Could not reach the server"));
     }
+
+    //if logged in, go to home
+    window.addEventListener("load", () => {
+      const ticket = localStorage.getItem("ticket");
+      if (!ticket) return;
+      fetch("api/profile.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "ticket=" + encodeURIComponent(ticket)
+      })
+      .then(response => response.json())
+      .then(output => {
+        if (output === 0) { localStorage.removeItem("ticket"); return; }
+        window.location.href = "home.html";
+      })
+      .catch(() => {});
+    });
   </script>
 </head>
 <body>
   <main style="max-width: 380px; margin-top: 10vh;">
     <article>
-      <strong>[App name]</strong>
+      <strong>UniNotes</strong>
       <h2>Log in</h2>
       <div>
-        <label>Email <input type="email" id="email" placeholder="you@school.edu" required></label>
-        <label>Password <input type="password" id="pass" required></label>
+        <label>Email <input type="email" id="email" placeholder="you@school.edu" maxlength="254" required></label>
+        <label>Password <input type="password" id="pass" maxlength="72" required></label>
         <button onclick="login()" class="primary" style="width: 100%;">Login</button>
       </div>
       <p style="text-align: center;"><small>No account?</small> <a href="signup.html">Sign up</a></p>

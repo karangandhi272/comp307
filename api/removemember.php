@@ -1,4 +1,5 @@
 <?php
+// Author: Isha Patel
 // Remove a member from a group. This can only be done by a leader and a leader
 // cannot be removed. 
 require_once __DIR__ . '/db.php';

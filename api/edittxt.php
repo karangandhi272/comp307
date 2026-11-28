@@ -1,4 +1,5 @@
 <?php
+// Author: Isha Patel
 // Edit a note. It only saves if nobody else saved since you 
 // last opened it (version check).
 require_once __DIR__ . '/db.php';

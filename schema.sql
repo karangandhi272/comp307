@@ -1,3 +1,4 @@
+-- Authors: Karan Gandhi, Brady Leung
 -- SQLite schema. Create the database file with:
 --   sqlite3 comp307.db < schema.sql
 -- Note: SQLite only enforces foreign keys when each connection runs

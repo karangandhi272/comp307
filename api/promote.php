@@ -1,4 +1,5 @@
-<?php 
+<?php
+// Author: Isha Patel
 // Promote a member to become a leader. This can only be done by a leader.
 require_once __DIR__ . '/db.php';
 

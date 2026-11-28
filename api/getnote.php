@@ -1,4 +1,5 @@
 <?php
+// Author: Isha Patel
 // Return one note's title, content and version.
 require_once __DIR__ . '/db.php';
 

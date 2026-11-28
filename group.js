@@ -1,3 +1,4 @@
+// Authors: Isha Patel, Brady Leung
 // Group page: loads the groups and fills in the notes, members, quizzes,
 // and leaderboard. 
 const groupId = new URLSearchParams(location.search).get("id");

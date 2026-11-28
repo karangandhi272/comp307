@@ -1,4 +1,5 @@
 <?php
+// Author: Isha Patel
 // Delete a note.
 require_once __DIR__ . '/db.php';
 

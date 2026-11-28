@@ -1,3 +1,4 @@
+// Author: Karan Gandhi
 function escapeHtml(str) {
   const htmlEntities = {
     '&': '&amp;',

@@ -1,3 +1,4 @@
+-- Author: Brady Leung
 -- Test data. Run on a fresh database:
 --   rm -f comp307.db && sqlite3 comp307.db < schema.sql && sqlite3 comp307.db < seed.sql
 --

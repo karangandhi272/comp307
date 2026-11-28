@@ -1,4 +1,5 @@
 <?php
+// Author: Brady Leung
 // Quiz helpers shared by groupinfo.php, startquiz.php and submitquiz.php.
 require_once __DIR__ . '/db.php';
 

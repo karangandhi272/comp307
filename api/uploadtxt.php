@@ -1,4 +1,5 @@
 <?php
+// Author: Isha Patel
 // Upload a new note to a group.
 require_once __DIR__ . '/db.php';
 

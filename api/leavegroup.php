@@ -1,4 +1,5 @@
 <?php
+// Author: Isha Patel
 // Leave a group.
 require_once __DIR__ . '/db.php';
 

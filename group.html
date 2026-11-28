@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Authors: Karan Gandhi, Isha Patel, Brady Leung -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -43,7 +44,6 @@
   <script src="group.js"></script>
 </head>
 <body>
-  <!-- 3a · Group page — includes 3b quiz, 3c results, 3d upload popups -->
   <header>
     <div>
       <a href="home.html">&larr; Home</a>
@@ -121,7 +121,7 @@
     </section>
   </main>
 
-  <!-- 3b · Quiz popup -->
+  <!--  Quiz popup -->
   <dialog id="quiz">
     <div class="row">
       <div><small id="quizTitle">Quiz</small><h3 id="quizProgress">Question 1</h3></div>
@@ -138,7 +138,7 @@
     </form>
   </dialog>
 
-  <!-- 3c · Quiz results popup -->
+  <!--Quiz results popup -->
   <dialog id="results">
     <div class="row"><small>Quiz submitted</small><form method="dialog"><button aria-label="Close">&times;</button></form></div>
     <h1 id="resultsScore" style="text-align: center; margin: 0;"></h1>
@@ -162,7 +162,7 @@
     </form>
   </dialog>
 
-  <!-- 3d · Upload notes popup -->
+  <!-- Upload notes popup -->
   <dialog id="upload">
     <div class="row"><h3>Upload notes</h3><form method="dialog"><button aria-label="Close">&times;</button></form></div>
     <form onsubmit="uploadNote(event)">

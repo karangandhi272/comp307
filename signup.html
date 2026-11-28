@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Author: Karan Gandhi -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -25,6 +26,13 @@
   </style>
     <script>
     function signup() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const pass = document.getElementById("pass").value;
+      if (name === "" || email === "") { alert("Please fill in your name and email."); return; }
+      if (name.length > 100) { alert("Name must be at most 100 characters."); return; }
+      if (email.length > 254) { alert("Email must be at most 254 characters."); return; }
+      if (pass.length < 8 || pass.length > 72) { alert("Password must be 8 to 72 characters."); return; }
 
 
       fetch("api/signup.php", {
@@ -45,6 +53,23 @@
       })
       .catch(() => alert("Could not reach the server"));
     }
+
+    //if logged in go to hme 
+    window.addEventListener("load", () => {
+      const ticket = localStorage.getItem("ticket");
+      if (!ticket) return;
+      fetch("api/profile.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "ticket=" + encodeURIComponent(ticket)
+      })
+      .then(response => response.json())
+      .then(output => {
+        if (output === 0) { localStorage.removeItem("ticket"); return; }
+        window.location.href = "home.html";
+      })
+      .catch(() => {});
+    });
   </script>
   
 </head>
@@ -54,9 +79,9 @@
     <article>
       <h2>Create account</h2>
        <div>
-        <label>Name <input type="text" id="name" placeholder="Your name" required></label>
-        <label>Email <input type="email" id="email" placeholder="you@school.edu" required></label>
-        <label>Password <input type="password" id="pass" required></label>
+        <label>Name <input type="text" id="name" placeholder="Your name" maxlength="100" required></label>
+        <label>Email <input type="email" id="email" placeholder="you@school.edu" maxlength="254" required></label>
+        <label>Password <input type="password" id="pass" placeholder="8 to 72 characters" minlength="8" maxlength="72" required></label>
         <button onclick="signup()" class="primary" style="width: 100%;">Sign Up</button>
       </div>
       <p style="text-align: center;"><small>Already have an account?</small> <a href="login.html">Log in</a></p>

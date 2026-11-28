@@ -1,4 +1,5 @@
 <?php
+// Author: Brady Leung
 // Generates a quiz from some of the group's notes with Gemini and saves it.
 // Returns { quiz_id, question_count }, "0" for bad input, {"error": "generation"} if Gemini failed,
 // or {"error": "cooldown", "wait": seconds} if the group is already generating or just generated one.

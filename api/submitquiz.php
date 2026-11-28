@@ -1,4 +1,5 @@
 <?php
+// Author: Brady Leung
 // Grades a quiz attempt. Returns the score and, for each question, what was picked,
 // the right answer and the explanation.
 require_once __DIR__ . '/quiz_lib.php';

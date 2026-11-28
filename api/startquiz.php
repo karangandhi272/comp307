@@ -1,4 +1,5 @@
 <?php
+// Author: Brady Leung
 // Starts a quiz attempt. Returns the questions without answers or explanations.
 require_once __DIR__ . '/quiz_lib.php';
 

@@ -1,4 +1,5 @@
 <?php
+// Authors: Isha Patel, Brady Leung
 // Returns the whole Group page.
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/quiz_lib.php';
