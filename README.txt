@@ -20,7 +20,7 @@ Karan Gandhi    | 261153527    | Landing, login, signup and home pages
                 |              |   api/creategroup.php, api/joingroup.php
                 |              | Group page layout (group.html, shared)
 ----------------|--------------|-----------------------------------------------
-Brady Leung     | [TODO]       | AI quiz generation with the Gemini API
+Brady Leung     | 261154309    | AI quiz generation with the Gemini API
                 |              |   (api/create-quiz.php)
                 |              | Taking quizzes and the leaderboard
                 |              |   (api/startquiz.php, api/submitquiz.php,
