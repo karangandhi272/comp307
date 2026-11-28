@@ -28,7 +28,7 @@ Brady Leung     | [TODO]       | AI quiz generation with the Gemini API
                 |              | Quiz and leaderboard parts of group.js and
                 |              |   group.html; test data (seed.sql)
 ----------------|--------------|-----------------------------------------------
-Isha Patel      | [TODO]       | Shared notes: api/uploadtxt.php,
+Isha Patel      | 261238958    | Shared notes: api/uploadtxt.php,
                 |              |   api/getnote.php, api/edittxt.php
                 |              |   api/deltxt.php
                 |              | Members: api/promote.php,
