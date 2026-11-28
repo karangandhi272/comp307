@@ -1,3 +1,4 @@
+# Author: Brady Leung
 # Block downloads of the database and SQLite's -journal/-wal/-shm side files.
 <FilesMatch "(?i)\.db(-journal|-wal|-shm)?$">
   <IfModule mod_authz_core.c>

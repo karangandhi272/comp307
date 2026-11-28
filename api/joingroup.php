@@ -1,5 +1,5 @@
 <?php
-// Author: Karan Gandhi
+// Authors: Karan Gandhi, Brady Leung
 require_once __DIR__ . '/db.php';
 
 
