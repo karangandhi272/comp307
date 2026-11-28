@@ -9,7 +9,7 @@ TEAM
 
 Name            | Student ID   | Code worked on
 ----------------|--------------|-----------------------------------------------
-Karan Gandhi    | [TODO]       | Landing, login, signup and home pages
+Karan Gandhi    | 261153527    | Landing, login, signup and home pages
                 |              |   index.html, login.html, signup.html,
                 |              |   home.html, cleanhtml.js
                 |              | Database schema and helpers schema.sql,
@@ -20,8 +20,8 @@ Karan Gandhi    | [TODO]       | Landing, login, signup and home pages
                 |              |   api/creategroup.php, api/joingroup.php
                 |              | Group page layout (group.html, shared)
 ----------------|--------------|-----------------------------------------------
-[TODO: Brady's  | [TODO]       | AI quiz generation with the Gemini API
- full name]     |              |   (api/create-quiz.php)
+Brady Leung     | [TODO]       | AI quiz generation with the Gemini API
+                |              |   (api/create-quiz.php)
                 |              | Taking quizzes and the leaderboard
                 |              |   (api/startquiz.php, api/submitquiz.php,
                 |              |   api/quiz_lib.php)
@@ -38,7 +38,6 @@ Isha Patel      | [TODO]       | Shared notes: api/uploadtxt.php,
                 |              |   group.html
 
 
-rs.
 
 
 CODE NOT WRITTEN BY THE TEAM (the 30%)
