@@ -17,6 +17,9 @@ $noteIds = json_decode($_POST["note_ids"] ?? '', true);   // [12, 15]
 if ($t == '' or !ctype_digit($groupId) or $title == '' or strlen($title) > 200) die("0");
 if (!is_array($noteIds) or count($noteIds) === 0) die("0");
 foreach ($noteIds as $id) if (!is_int($id)) die("0");
+// At most 200 notes, well under SQLite's limit of 999 "?" placeholders per query.
+$noteIds = array_values(array_unique($noteIds));
+if (count($noteIds) > 200) die("0");
 $count = max(1, min(20, $count));
 
 // Get the user.
@@ -36,7 +39,6 @@ $member = query(
 if (!$member) die("0");
 
 // "AND group_id = ?" means notes from other groups are never loaded.
-$noteIds = array_values(array_unique($noteIds));
 $placeholders = implode(",", array_fill(0, count($noteIds), "?"));
 $notes = query(
     "SELECT id, title, content, version FROM notes WHERE group_id = ? AND id IN ($placeholders)",
@@ -178,11 +180,17 @@ foreach ($quiz["questions"] as $q) {
 }
 if (count($questions) === 0) fail_generation($groupId);
 
-query(
-    "INSERT INTO quizzes (group_id, created_by, title, question_count, content) VALUES (?, ?, ?, ?, ?)",
-    [$groupId, $user["id"], $title, count($questions), json_encode(["sources" => $sources, "questions" => $questions])]
-);
-$quizId = (int)db()->lastInsertId();
+// If saving fails (e.g. "database is locked"), clear the claim so the group isn't stuck for 200 s.
+try {
+    query(
+        "INSERT INTO quizzes (group_id, created_by, title, question_count, content) VALUES (?, ?, ?, ?, ?)",
+        [$groupId, $user["id"], $title, count($questions), json_encode(["sources" => $sources, "questions" => $questions])]
+    );
+    $quizId = (int)db()->lastInsertId();
+} catch (Throwable $e) {
+    error_log("create-quiz: saving the quiz failed: " . $e->getMessage());
+    fail_generation($groupId);
+}
 
 query("UPDATE study_groups SET quiz_cooldown_until = datetime('now', '+60 seconds') WHERE id = ?", [$groupId]);
 
