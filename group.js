@@ -1,5 +1,5 @@
-// Group page: loads the groups, shows notes and members,
-// and handles note uploads/edits as well as other member actions.
+// Group page: loads the groups and fills in the notes, members, quizzes,
+// and leaderboard. 
 const groupId = new URLSearchParams(location.search).get("id");
 let currentNote = null;
 
@@ -24,16 +24,16 @@ function loadGroup() {
       showLeaderboard(output.leaderboard, output.me);
       showQuizList(output.quizzes);
       groupNotes = output.notes;
-    }).catch(err => { console.log(err); alert("Could not reach the server") });
+    }).catch(err => { console.log(err); alert("Could not reach the server"); });
 }
 
 // Load the group as soon as the page is ready.
-window.addEventListener("load", loadGroup)
+window.addEventListener("load", loadGroup);
 
 // Clear the file picker whenever the upload popup closes after a Cancel, Escape, x or after uploading.
 window.addEventListener("load", () => {
   document.getElementById("upload").addEventListener("close", clearFile);
-})
+});
 
 // Fills the header with the group name, invite code, member count and leader.
 function showHeader(output) {
@@ -41,8 +41,8 @@ function showHeader(output) {
   document.getElementById("groupName").textContent = output.group.name;
   document.getElementById("inviteCode").textContent = output.group.invite_code;
 
-  const leader = output.members.find(m => m.role === 'leader');
-  document.getElementById("groupMeta").textContent = output.members.length + " members · led by " + (leader ? leader.display_name : "nobody");
+  const leaders = output.members.filter(m => m.role === "leader").map(m => m.display_name);
+  document.getElementById("groupMeta").textContent = output.members.length + " members · led by " + (leaders.length > 0 ? leaders.join(", ") : "nobody");
 }
 
 // Constructs the shared notes list. The delete button only appears for the note's author
@@ -51,7 +51,7 @@ function showNotes(notes, me) {
   const table = document.getElementById("notesList");
 
   if (notes.length === 0) {
-    table.innerHTML = `<tr><td><small>No notes yet. Upload a .txt file to get started.</small></td></tr>`;
+    table.innerHTML = `<tr><td><small>No notes yet. Create or upload a .txt file to get started.</small></td></tr>`;
     return;
   }
 
@@ -67,7 +67,7 @@ function showNotes(notes, me) {
     const selected = currentNote && currentNote.id == note.id ? ` class="selected"` : "";
 
     html += `
-        <tr onclick="showNote(${note.id})" data-note-id="${note.id}"${selected} style="cursor: pointer">
+        <tr onclick="openNote(${note.id})" data-note-id="${note.id}"${selected} style="cursor: pointer">
           <td>
             ${escapeHtml(note.title)}<br>
             <small>by ${escapeHtml(note.author ?? "unknown")}</small>
@@ -94,6 +94,22 @@ function markSelectedNote() {
   });
 }
 
+// Returns true if the editor is open and its content is different than the saved
+// notes/new note.
+function hasUnsavedEdit() {
+  if (document.getElementById("editArea").hidden) return false;
+  const title = document.getElementById("editTitle").value;
+  const content = document.getElementById("editContent").value;
+  if (currentNote === null) return content !== "";
+  return title !== currentNote.title || content !== currentNote.content;
+}
+
+// Opens a note from the list, asking first if that would discard unsaved edits. 
+function openNote(noteId) {
+  if (hasUnsavedEdit() && !confirm("You have unsaved changes. Discard them?")) return;
+  showNote(noteId);
+}
+
 // Loads one note and displays it in the preview panel.
 function showNote(noteId) {
   api("getnote.php", { note_id: noteId })
@@ -110,7 +126,7 @@ function showNote(noteId) {
       markSelectedNote();
       document.getElementById("editBtn").hidden = false;
       cancelEdit();
-    }).catch(err => { console.log(err); alert("Could not reach the server") });
+    }).catch(err => { console.log(err); alert("Could not reach the server"); });
 }
 
 // Deletes a note after the user confirms, then resets the preview panel and
@@ -140,8 +156,8 @@ function showMembers(members, me) {
     if (member.role === "leader") {
       action = `<small>Leader</small>`;
     } else if (me.role === "leader") {
-      action = `<button onClick="removeMember(${member.user_id})">Remove</button>
-          <button onClick="promoteMember(${member.user_id})">Promote</button>`;
+      action = `<button onclick="removeMember(${member.user_id})">Remove</button>
+          <button onclick="promoteMember(${member.user_id})">Promote</button>`;
     }
 
     const you = member.user_id === me.user_id ? " <small>(you)</small>" : "";
@@ -416,7 +432,7 @@ function leaveGroup() {
     }).catch(err => { console.log(err); alert("Could not reach the server"); });
 }
 
-// Clears the file picker so a rejected/invalid .txt file doesn't stay selected.
+// Clears the file picker so a rejected or cancelled file doesn't stay selected.
 function clearFile() {
   document.getElementById("noteFile").value = "";
 }
@@ -462,11 +478,12 @@ async function uploadNote(event) {
       loadGroup();
       showNote(output.note_id);   // Open the new note in the preview.
     }).catch(err => { console.log(err); alert("Could not reach the server"); })
-    .finally( () => { uploadBtn.disabled = false; });   // Re-enable whether it worked or not.
+    .finally(() => { uploadBtn.disabled = false; });   // Re-enable whether it worked or not.
 }
 
 // Opens an empty editor for a new note. Nothing is saved until the first Save.
 function newNote() {
+  if (hasUnsavedEdit() && !confirm("You have unsaved changes. Discard them?")) return;
   resetPreview();
   document.getElementById("previewTitle").textContent = "New note";
   startEdit();
@@ -497,8 +514,8 @@ function saveEdit() {
   if (title === "" || content === "") { alert("Title and content can't be empty."); return; }
 
   // Apply same limits as edittxt.php to ensure the server only rejects real conflicts.
-  if (title.length > 200) { alert("Title is too long (max 200 characters)."); return;}
-  if (content.length > 200000) { alert("Note is too long (max 200 KB)."); return;}
+  if (title.length > 200) { alert("Title is too long (max 200 characters)."); return; }
+  if (content.length > 200000) { alert("Note is too long (max 200 KB)."); return; }
 
   // A new note (from "+ New note") is created on its first save.
   if (currentNote === null) {

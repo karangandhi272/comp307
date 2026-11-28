@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>[Group name]</title>
+  <title>Group</title>
   <style>
     :root { --accent: #1f5f45; --line: #e2e4de; --muted: #6b716c; }
     * { box-sizing: border-box; }
@@ -35,6 +35,9 @@
     #notePreview { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 500px; overflow-y: auto; margin: 0; }
     #notesList tr.selected { background: #eef3ef; }
     #notesList tr.selected td:first-child { box-shadow: inset 3px 0 var(--accent); }
+    #notesList td:last-child:not(:first-child) { width: 1%; text-align: right; }
+    #membersList td:last-child:not(:first-child) { text-align: right; white-space: nowrap; }
+    #membersList button { padding: 3px 8px; font-size: 13px; }
   </style>
   <script src="cleanhtml.js"></script>
   <script src="group.js"></script>
