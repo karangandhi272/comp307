@@ -43,11 +43,12 @@ Isha Patel      | 261238958    | Shared notes: api/uploadtxt.php,
 CODE NOT WRITTEN BY THE TEAM (the 30%)
 --------------------------------------
 
-LLM assistance. The following parts were generated 
-All other code was written by the team:
+LLM assistance. The following parts were generated
 
   - api/db.php: the db() and query() helper functions.
   - schema.sql: the SQL was generated from the table design the team wrote
     (tables, columns and keys were designed by the team).
   - Some of the CSS for html files
   - .htaccess
+
+All other code was written by the team
