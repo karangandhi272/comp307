@@ -9,13 +9,7 @@ $groupId = trim($_POST["group_id"] ?? '');
 if ($t == '' or $groupId == '') die("0");
 
 // Get the user making the request to leave.
-$user = query(  
-    "SELECT users.id FROM sessions
-    JOIN users ON users.id = sessions.user_id
-    WHERE sessions.token = ? 
-    AND sessions.expires_at > datetime('now')",
-    [$t]
-)->fetch();
+$user = getUserFromTicket($t);
 if (!$user) die("0");
 
 // Ensure the requester is a member of the group.

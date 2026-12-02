@@ -17,13 +17,7 @@ if (strlen($content) > 200000 or strlen($title) > 200) {    // Maximum content s
 }
 
 // Get the user.
-$user = query(  
-    "SELECT users.id FROM sessions
-    JOIN users ON users.id = sessions.user_id
-    WHERE sessions.token = ? 
-    AND sessions.expires_at > datetime('now')",
-    [$t]
-)->fetch();
+$user = getUserFromTicket($t);
 if (!$user) die("0");
 
 // Ensure the user is a member of the group to be able to upload a note.

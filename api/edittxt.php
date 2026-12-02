@@ -17,13 +17,7 @@ if (!ctype_digit($version)) die("0");
 if (strlen($content) > 200000 or strlen($title) > 200) die("0");
 
 // Get the user.
-$user = query(  
-    "SELECT users.id FROM sessions
-    JOIN users ON users.id = sessions.user_id
-    WHERE sessions.token = ? 
-    AND sessions.expires_at > datetime('now')",
-    [$t]
-)->fetch();
+$user = getUserFromTicket($t);
 if (!$user) die("0");
 
 // Load the note.
