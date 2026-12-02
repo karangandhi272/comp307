@@ -1,7 +1,7 @@
 UniNotes - COMP 307 Fall 2026 Team Project
 ==========================================
 
-Website URL https://www.cs.mcgill.ca/~username/uninotes/
+Website URL: https://fall2026-comp307-group21.cs.mcgill.ca/signup.html
 
 
 TEAM
@@ -50,4 +50,4 @@ All other code was written by the team:
   - schema.sql: the SQL was generated from the table design the team wrote
     (tables, columns and keys were designed by the team).
   - Some of the CSS for html files
-
+  - .htaccess
