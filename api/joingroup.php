@@ -20,7 +20,7 @@ $group = query("SELECT * FROM study_groups WHERE invite_code = ? ", [$group_code
 if ($group){
 
     //grab the user
-    $user = query("SELECT users.* FROM sessions JOIN users ON users.id = sessions.user_id WHERE sessions.token = ? AND sessions.expires_at > datetime('now')", [$t])->fetch();
+    $user = getUserFromTicket($t);
     if (!$user) die("0");
     //insert the group member. "OR IGNORE" skips the insert if they're already in the group,
     //so two join requests at once can't both insert (the second adds 0 rows instead of crashing)
@@ -30,9 +30,8 @@ if ($group){
     }
 
     //fetch group data and return it as json
-    $data = query("SELECT * FROM study_groups WHERE invite_code = ? ", [$group_code])->fetch();
     header('Content-Type: application/json');
-    echo json_encode($data);
+    echo json_encode($group);
 }
 else {
     die("0");

@@ -22,4 +22,9 @@ function query(string $sql, array $params = []): PDOStatement {
     return $stmt;
 }
 
+function getUserFromTicket(string $t){
+    return query("SELECT users.* FROM sessions JOIN users ON users.id = sessions.user_id WHERE sessions.token = ? AND sessions.expires_at > datetime('now')", [$t])->fetch();
+
+}
+
 ?>

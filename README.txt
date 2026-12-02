@@ -1,7 +1,7 @@
 UniNotes - COMP 307 Fall 2026 Team Project
 ==========================================
 
-Website URL: https://fall2026-comp307-group21.cs.mcgill.ca/signup.html
+Website URL: https://fall2026-comp307-group21.cs.mcgill.ca/
 
 
 TEAM

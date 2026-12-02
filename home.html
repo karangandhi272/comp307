@@ -39,7 +39,7 @@
       .then((output) => {
 
         if (output === 0){
-            alert("Couldn't join: check the code"); 
+            alert("Couldn't join: The code is incorrect or you have already joined the group"); 
             return; 
         }
         document.getElementById("addGroup").close();
@@ -128,7 +128,7 @@
         window.location.href = "index.html";
       });
     }
-    //grab all the groups and make a vox for it 
+    //grab all the groups and make a box for it 
     function getGroups() {
       fetch("api/allgroups.php", {
         method: "POST",

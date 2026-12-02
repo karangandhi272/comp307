@@ -11,7 +11,7 @@ if ($t == '') {
 }
 
 //grab user 
-$user = query("SELECT users.* FROM sessions JOIN users ON users.id = sessions.user_id WHERE sessions.token = ? AND sessions.expires_at > datetime('now')", [$t])->fetch();
+$user = getUserFromTicket($t);
 if (!$user) die("0");
 // each of the user's groups with their role in it and how many members it has.
 $out = query(

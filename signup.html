@@ -28,7 +28,7 @@
     function signup() {
       const name = document.getElementById("name").value.trim();
       const email = document.getElementById("email").value.trim();
-      const pass = document.getElementById("pass").value;
+      const pass = document.getElementById("pass").value.trim();
       if (name === "" || email === "") { alert("Please fill in your name and email."); return; }
       if (name.length > 100) { alert("Name must be at most 100 characters."); return; }
       if (email.length > 254) { alert("Email must be at most 254 characters."); return; }
@@ -44,7 +44,7 @@
       .then(text => {
         text = text.trim();
         if (text === "0" || text === "") {
-          alert("Wrong email or password");
+          alert("Could not sign up: that email may already be registered.");
           return;
         }
 
@@ -54,7 +54,7 @@
       .catch(() => alert("Could not reach the server"));
     }
 
-    //if logged in go to hme 
+    //if logged in go to home 
     window.addEventListener("load", () => {
       const ticket = localStorage.getItem("ticket");
       if (!ticket) return;
